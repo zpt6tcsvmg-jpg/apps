@@ -19,7 +19,7 @@
 --ink:light-dark(#16181c,#eceef2);--dim:light-dark(#5f6672,#9a9fa8);--faint:light-dark(#a3a9b3,#55595f);
 --line:light-dark(#d9dde3,#2c2e33);
 --office:light-dark(#cfe9da,#2f7a52);--officeInk:light-dark(#145c37,#ffffff);
---future:light-dark(#ffffff,#2a2b2f);--past:light-dark(#eceef1,#17181a);--out:light-dark(#f3f4f6,#121315);
+--future:light-dark(#ffffff,#3b3d44);--past:light-dark(#eceef1,#17181a);--out:light-dark(#f3f4f6,#121315);
 --today:light-dark(#e0663f,#f08a6a);--sun:light-dark(#c8462c,#e68a73);--sat:light-dark(#2f6fb3,#7fb3e6);
 --must:light-dark(#d9573a,#f08a6a);--pto:light-dark(#5d55c9,#b9b4ff);--ptobg:light-dark(#e6e4fb,#2d2b4d);--ptostripe:light-dark(rgba(93,85,201,.16),rgba(185,180,255,.16));--ptosolid:light-dark(#5d55c9,#7c74e8);
 --cant:light-dark(#a8740c,#f0c062);--warn:light-dark(#b8560e,#f2a65a);--ok:light-dark(#1f8a56,#5fcf95);
@@ -167,7 +167,7 @@ dialog input{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px 
 "use strict";
 const REPO = "zpt6tcsvmg-jpg/notebox", DATA_PATH = "office/data.json", OV_PATH = "office/overrides.json";
 const SYNC_SHORTCUT = "出社カレンダー同期";
-const BUILD = "20261227231749";
+const BUILD = "20261227231856";
 const LS = {tok: "cmaTracker.token", data: "office.data.v1", ov: "office.overrides.v1"};
 const $ = s => document.querySelector(s);
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };

@@ -7,8 +7,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="出社カウンター">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-v2.png">
+<link rel="icon" type="image/png" href="icon-v2.png">
 <meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex">
@@ -165,7 +165,7 @@ dialog input{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px 
 "use strict";
 const REPO = "zpt6tcsvmg-jpg/notebox", DATA_PATH = "office/data.json", OV_PATH = "office/overrides.json";
 const SYNC_SHORTCUT = "出社カレンダー同期";
-const BUILD = "20261227230333";
+const BUILD = "20261227230822";
 const LS = {tok: "cmaTracker.token", data: "office.data.v1", ov: "office.overrides.v1"};
 const $ = s => document.querySelector(s);
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };

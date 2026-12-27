@@ -8,4 +8,4 @@ Only built files live here. Source and data are in the private notebox repo; rea
 
 Push only to `main`. Don't put the user's name or other personal details here.
 
-Each page has one icon file here, `apple-touch-icon.png` (180px, the Home Screen icon). Icons live only in this repo. Add or change them only when the user asks.
+Each page has one icon file here, `icon-v2.png` (180px, the Home Screen icon; a changed icon gets a new file name, because iPhones keep the old image). Icons live only in this repo. Add or change them only when the user asks.

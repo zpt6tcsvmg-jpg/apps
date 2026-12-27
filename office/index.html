@@ -70,6 +70,8 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;cursor
 .cell.future .n,.cell.office .n{color:var(--ink)}
 .cell.office .n{color:var(--officeInk)}
 .cell.hol .n{color:var(--sun)} .cell.sat .n{color:var(--sat)}
+.cell.past.hol .n,.cell.out.hol .n{color:color-mix(in srgb,var(--sun) 50%,var(--faint))}
+.cell.past.sat .n,.cell.out.sat .n{color:color-mix(in srgb,var(--sat) 50%,var(--faint))}
 .cell .ck{position:absolute;top:4px;right:5px;font-size:12px;color:var(--officeInk)}
 .cell .man{position:absolute;bottom:4px;right:4px;width:5px;height:5px;border-radius:50%;background:var(--dim);opacity:.7}
 .cell .hn{font-size:9.5px;color:var(--dim);line-height:1.15;word-break:keep-all;overflow-wrap:anywhere}
@@ -99,11 +101,11 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;cursor
 .lnk{background:none;border:0;color:var(--acc);text-decoration:underline;padding:0;font-size:13px}
 h4{font-size:16px;margin:22px 0 8px}
 .list{background:var(--panel);border-radius:16px;padding:2px 14px}
-.li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.li{display:grid;grid-template-columns:10.5em 1fr;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
 .li:last-child{border-bottom:0}
 .li .k{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
 .k.must{background:var(--must);color:#fff} .k.pto{background:var(--ptosolid);color:#fff} .k.cant{color:var(--cant);border:1px solid var(--cant)}
-.li .lv{display:flex;align-items:center;gap:6px;text-align:right;color:var(--dim);font-size:14px}
+.li .lv{display:flex;align-items:center;gap:6px;text-align:left;color:var(--dim);font-size:14px}
 .li .lv .tag{font-size:12px;padding:3px 4px}
 .li .lv .t-cant,.li .lv .t-plan{padding:2px 3px}
 .empty{color:var(--dim);font-size:14px;padding:12px 0}
@@ -175,7 +177,7 @@ dialog input{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px 
 "use strict";
 const REPO = "zpt6tcsvmg-jpg/notebox", DATA_PATH = "office/data.json", OV_PATH = "office/overrides.json";
 const SYNC_SHORTCUT = "出社カレンダー同期";
-const BUILD = "20261227233328";
+const BUILD = "20261227233943";
 const LS = {tok: "cmaTracker.token", data: "office.data.v1", ov: "office.overrides.v1"};
 const $ = s => document.querySelector(s);
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
@@ -357,7 +359,7 @@ function render() {
     const b = document.createElement("button"); b.className = "cell"; b.dataset.k = k;
     if (d.getMonth() + 1 !== m) b.classList.add("out");
     if (s.counts) b.classList.add("office"); else if (s.pto && s.biz) b.classList.add("pto"); else if (k >= t) { b.classList.add("future"); if (!s.biz) b.classList.add("off"); }
-    if (k === t) b.classList.add("today");
+    if (k === t) b.classList.add("today"); else if (k < t && !s.counts && !(s.pto && s.biz)) b.classList.add("past");
     if (k === sel) b.classList.add("sel");
     if (s.hol || s.wd === 0) b.classList.add("hol"); else if (s.wd === 6) b.classList.add("sat");
     const tags = [];

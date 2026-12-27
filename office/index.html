@@ -21,7 +21,7 @@
 --office:light-dark(#cfe9da,#2f7a52);--officeInk:light-dark(#145c37,#ffffff);
 --future:light-dark(#ffffff,#3b3d44);--past:light-dark(#eceef1,#17181a);--out:light-dark(#f3f4f6,#121315);
 --today:light-dark(#e0663f,#f08a6a);--sun:light-dark(#c8462c,#e68a73);--sat:light-dark(#2f6fb3,#7fb3e6);
---must:light-dark(#d9573a,#f08a6a);--pto:light-dark(#5d55c9,#b9b4ff);--ptobg:light-dark(#e6e4fb,#2d2b4d);--ptostripe:light-dark(rgba(93,85,201,.16),rgba(185,180,255,.16));--ptosolid:light-dark(#5d55c9,#7c74e8);
+--must:light-dark(#d9573a,#f08a6a);--pto:light-dark(#5d55c9,#b9b4ff);--ptobg:light-dark(#e6e4fb,#2d2b4d);--ptoline:light-dark(#b3adf0,#7d76c9);--ptosolid:light-dark(#5d55c9,#7c74e8);
 --cant:light-dark(#a8740c,#f0c062);--warn:light-dark(#b8560e,#f2a65a);--ok:light-dark(#1f8a56,#5fcf95);
 --acc:light-dark(#2f7d58,#7cc7a0);--accink:light-dark(#ffffff,#0e1a13)}
 *{box-sizing:border-box;min-width:0}
@@ -57,8 +57,8 @@ button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;cursor
 .cell{position:relative;border:0;border-radius:11px;min-height:64px;padding:4px 4px 3px;text-align:left;background:var(--past);display:flex;flex-direction:column;gap:1px;overflow:hidden}
 .cell.future{background:var(--future)}
 .cell.office{background:var(--office)}
-.cell.pto{background:repeating-linear-gradient(135deg,var(--ptostripe) 0 5px,transparent 5px 11px),var(--ptobg)}
-.cell.pto .n{color:var(--pto);text-decoration:line-through;text-decoration-thickness:2px}
+.cell.pto{background:var(--ptobg);box-shadow:inset 0 0 0 1.5px var(--ptoline)}
+.cell.pto .n{color:var(--pto)}
 .cell.out{background:var(--out);opacity:.45}
 .cell.today{box-shadow:inset 0 0 0 2px var(--today)}
 .cell.sel{box-shadow:inset 0 0 0 2px var(--acc)}
@@ -136,7 +136,7 @@ dialog input{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px 
   <div class="grid" id="cal"></div>
   <div class="legend">
     <span><i style="background:var(--office)"></i>出社した日（✓）</span>
-    <span><b style="color:var(--must)">必</b> 出社必須</span><span><b class="tag t-pto">休</b> 有給休暇（数えない日）</span><span><b style="color:var(--acc)">予</b> 出社予定</span><span><b style="color:var(--cant)">在</b> 在宅（在?は在宅予定）</span>
+    <span><b style="color:var(--must)">必</b> 出社必須</span><span><i style="background:var(--ptobg);border-color:var(--ptoline)"></i><b class="tag t-pto">休</b> 有給休暇（数えない日）</span><span><b style="color:var(--acc)">予</b> 出社予定</span><span><b style="color:var(--cant)">在</b> 在宅（在?は在宅予定）</span>
 <span>● 手で直した日</span>
   </div>
 
@@ -167,7 +167,7 @@ dialog input{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px 
 "use strict";
 const REPO = "zpt6tcsvmg-jpg/notebox", DATA_PATH = "office/data.json", OV_PATH = "office/overrides.json";
 const SYNC_SHORTCUT = "出社カレンダー同期";
-const BUILD = "20261227231856";
+const BUILD = "20261227232002";
 const LS = {tok: "cmaTracker.token", data: "office.data.v1", ov: "office.overrides.v1"};
 const $ = s => document.querySelector(s);
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
